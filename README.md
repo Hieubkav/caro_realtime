@@ -34,3 +34,36 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+---
+
+## Caro online (30x30) with Vercel KV
+
+This project includes:
+- Auto matchmaking: POST /api/join puts you in a queue and pairs 2 players.
+- Realtime updates: GET /api/stream with SSE for match and game state.
+- Moves: POST /api/move validates and applies moves, checks 5-in-a-row.
+
+### Environment variables
+
+Create `.env.local` and set the following (or via Vercel project settings):
+
+```
+KV_URL=
+KV_REST_API_URL=
+KV_REST_API_TOKEN=
+```
+
+On Vercel, add the KV Integration or Vercel KV add-on, then copy the credentials.
+
+### Local development
+
+```
+npm run dev
+```
+
+Open http://localhost:3000 in two separate browsers or windows to simulate two players.
+
+### Notes
+- Board size: 30x30, win condition: 5 in a row (horizontal, vertical, diagonal).
+- SSE is implemented by polling a version key in KV; sufficient for hobby/free tier.
