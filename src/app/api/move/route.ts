@@ -4,9 +4,10 @@ import { BOARD_SIZE, checkWin, indexOf, type GameState } from '@/lib/game'
 export const runtime = 'edge'
 
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => null) as any
-  if (!body) return new Response('Invalid JSON', { status: 400 })
-  const { gameId, playerId, x, y } = body as { gameId: string; playerId: string; x: number; y: number }
+  type MoveBody = { gameId: string; playerId: string; x: number; y: number }
+  const body: unknown = await request.json().catch(() => null)
+  if (!body || typeof body !== 'object') return new Response('Invalid JSON', { status: 400 })
+  const { gameId, playerId, x, y } = body as MoveBody
 
   if (!gameId || !playerId || typeof x !== 'number' || typeof y !== 'number') {
     return new Response('Missing fields', { status: 400 })
@@ -43,7 +44,7 @@ export async function POST(request: Request) {
 
   game.lastMove = { x, y, role }
 
-  await kv.json.set(gameId, '$', game)
+  await kv.json.set(gameId, '$', game as unknown as Record<string, unknown>)
   await kv.incr(`caro:updates:${gameId}:version`)
 
   return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json' } })

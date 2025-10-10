@@ -24,7 +24,7 @@ export async function POST() {
   const game: GameState = newGame(gameId, opponentId, playerId)
 
   // Persist game
-  await kv.json.set(gameId, '$', game)
+  await kv.json.set(gameId, '$', game as unknown as Record<string, unknown>)
   await kv.set(`caro:updates:${gameId}:version`, 0)
 
   // Notify opponent via their match key so their waiting SSE can resolve

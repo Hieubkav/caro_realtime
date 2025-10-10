@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 
 type JoinWaiting = { status: 'waiting'; playerId: string }
 type JoinMatched = { status: 'matched'; gameId: string; playerId: string; role: 'X' | 'O' }
@@ -18,9 +19,6 @@ type GameState = {
 }
 
 const SIZE = 30
-const CELL_MIN = 18 // px
-const CELL_MAX = 34 // px
-const CELL_VW = 2.4 // vw for responsiveness
 
 export default function Home() {
   const [phase, setPhase] = useState<'joining' | 'waiting' | 'playing'>('joining')
@@ -146,6 +144,17 @@ export default function Home() {
     transparent calc(var(--cell) * 5)
   )`
 
+  type GridStyle = CSSProperties & Record<'--cell', string>
+  const gridStyle: GridStyle = {
+    ['--cell']: CELL_SIZE,
+    gridTemplateColumns: `repeat(${SIZE}, var(--cell))`,
+    width: `calc(var(--cell) * ${SIZE})`,
+    height: `calc(var(--cell) * ${SIZE})`,
+    backgroundImage: gridBg,
+    backgroundClip: 'padding-box',
+    backgroundOrigin: 'padding-box',
+  }
+
   return (
     <main className="h-svh w-screen p-0 flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-900">
       <h1 className="text-lg font-semibold opacity-70 absolute top-2">Cờ Caro Online (30x30)</h1>
@@ -171,15 +180,7 @@ export default function Home() {
         <div className="overflow-hidden rounded-none shadow-none border-0 bg-transparent p-0">
           <div
             className="grid"
-            style={{
-              ['--cell' as any]: CELL_SIZE,
-              gridTemplateColumns: `repeat(${SIZE}, var(--cell))`,
-              width: `calc(var(--cell) * ${SIZE})`,
-              height: `calc(var(--cell) * ${SIZE})`,
-              backgroundImage: gridBg,
-              backgroundClip: 'padding-box',
-              backgroundOrigin: 'padding-box',
-            }}
+            style={gridStyle}
           >
             {grid.map((cell, i) => {
               const x = i % SIZE

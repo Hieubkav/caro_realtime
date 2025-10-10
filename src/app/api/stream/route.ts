@@ -11,7 +11,7 @@ function sseHeaders() {
   })
 }
 
-function sendEvent(controller: ReadableStreamDefaultController, event: string, data: any) {
+function sendEvent(controller: ReadableStreamDefaultController, event: string, data: unknown) {
   const payload = `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`
   controller.enqueue(new TextEncoder().encode(payload))
 }
@@ -41,7 +41,7 @@ export async function GET(request: Request) {
             // small delay (reduced for lower latency)
             await new Promise((r) => setTimeout(r, 250))
           }
-        } catch (e) {
+        } catch {
           // ignore
         } finally {
           clearInterval(heartbeat)
@@ -80,7 +80,7 @@ export async function GET(request: Request) {
             }
             await new Promise((r) => setTimeout(r, 250))
           }
-        } catch (e) {
+        } catch {
           // ignore
         } finally {
           clearInterval(heartbeat)
